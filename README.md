@@ -30,6 +30,8 @@ Copy `.env.example` to `.env.local` and set `ATTOS_API_KEY` and `OPENAI_API_KEY`
 3. `onFinish` converts final token counts using exact `BigInt` math (`src/lib/credits.mjs`) and settles via `attos.finalize({ action: "confirm", override_value })`.
 4. `onError` releases the hold immediately; if a worker crashes, `on_timeout: "release"` returns credits when the hold expires.
 
+For a 3-line Vercel AI SDK integration (`v0.2.0`), use `attosVercelAiMiddleware` from `@attos-sh/sdk/ai` (and `wrapMcpTool` for MCP tools).
+
 ## 3. Run checks
 
 ```sh
